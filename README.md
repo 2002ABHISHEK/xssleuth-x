@@ -1,33 +1,41 @@
-![XSSleuth-X](banner.svg)
+<p align="center"><img src="banner.svg" alt="XSSLEUTH++ | Reflection Lens" width="100%"></p>
 
-# XSSLEUTH-X · Follow the Reflection
+# XSSLEUTH++ | Reflection Lens
 
-[![Status](https://img.shields.io/badge/Status-Design%20Only-orange)](#project-status) ![Scope](https://img.shields.io/badge/Research-Reflected%20XSS-ff5277) ![Platform](https://img.shields.io/badge/Target-Kali%20Linux-black)](#)
+> Offline HTML reflection review and contextual documentation
 
-> Planned modular scanner for **authorized reflected-XSS testing** with GET/POST parameter discovery, contextual reflection analysis, and structured JSON reporting.
+![Python](https://img.shields.io/badge/Python-3.9%2B-2ea44f?logo=python)
+![Linux](https://img.shields.io/badge/Linux-Kali%20%7C%20Parrot%20%7C%20Ubuntu-111111?logo=linux)
+![License](https://img.shields.io/badge/License-MIT-brightgreen)
 
-## Project status
-**Design / roadmap only.** The source code for XSSleuth++ was **not uploaded**. This repository includes technical requirements, a sample report schema, and a terminal-themed *mock interface*. It does **not** contain a functional XSS scanner. Avoid describing it as implemented or verified.
+## Linux quick start
 
-## Proposed features (not yet implemented)
-- Crawl permitted pages and enumerate GET and POST parameters.
-- Parameter-level injection of benign marker probes.
-- Correlate reflected markers to HTML text, attributes and JavaScript string contexts.
-- Use constrained payload fuzzing against explicitly authorized hosts.
-- Basic WAF response indicators (heuristic only; not bypass claims).
-- Support custom payload lists and optional JSON findings export.
-- Limit request rates, concurrency and scope; retain request/response evidence.
-
-## Interactive front interface
-Open `index.html`. It is a **visual demo** of the planned operator interface; it does not send network requests.
-
-## Usage
 ```bash
-# No functioning scanner entry point has been provided.
-cat ROADMAP.md
-cat report-schema.json
+git clone https://github.com/2002ABHISHEK/xssleuth-x.git
+cd xssleuth-x
+bash run.sh
+bash run.sh /path/to/saved-page.html --marker REVIEW_MARKER --json-output review.json
 ```
-Once the genuine XSSleuth++ source becomes available, integrate it in ``, document its real arguments and validate against a local intentionally vulnerable test application.
+The provided source has been adapted to an offline, marker-based review utility with the original ASCII banner, help, validation and JSON reporting. It does not crawl websites or send payloads. Exact reflection is not evidence of exploitable XSS.
 
-## Security testing principles
-Perform testing only on a controlled lab or with explicit written authorization. Avoid executing arbitrary payloads on third-party sites, and never assume a reflected marker proves exploitable XSS.
+## Original CLI banner
+
+```text
+===========================================================================================================
+ __  ______ ____  _            _   _
+ \ \/ / ___/ ___|| | ___ _   _| |_| |__
+  \  /\___ \___ \| |/ _ \ | | | __| '_ \
+  /  \ ___) |__) | |  __/ |_| | |_| | | |
+ /_/\_\____/____/|_|\___|\__,_|\__|_| |_|
+
+   XSSleuth++  –  Enhanced XSS Scanner
+===========================================================================================================
+```
+
+## Frontend preview
+
+Open `index.html` from the cloned directory. The HTML/CSS terminal preview is a static demonstration, not a live browser scanner.
+
+## License and responsible use
+
+MIT — see [LICENSE](LICENSE) for license text. Third-party code is subject to its original terms. Use security tools only in authorized lab environments or within a documented testing scope.
