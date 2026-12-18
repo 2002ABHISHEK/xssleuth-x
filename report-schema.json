@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1-DRAFT",
+  "status": "proposed-not-implemented",
+  "target": "https://authorized-lab.example",
+  "findings": [
+    {
+      "endpoint": "/search",
+      "method": "GET",
+      "parameter": "q",
+      "reflection_context": "html_text",
+      "marker_reflected": true,
+      "xss_confirmed": false,
+      "evidence": "illustrative only"
+    }
+  ]
+}
